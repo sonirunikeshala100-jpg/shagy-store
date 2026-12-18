@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b14">
+<title>SHAGY STORE | Gaming & Digital Store</title>
+<style>
+:root{--bg:#090b14;--panel:#121626;--panel2:#191f33;--text:#f5f7ff;--muted:#aab2c8;--accent:#ff7a18;--cyan:#ffb347;--line:#293149}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#492006 0,transparent 30%),var(--bg);color:var(--text);font:16px/1.5 system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090b14eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:1.35rem;font-weight:900;letter-spacing:1.5px}.brand span{color:var(--cyan)}
+button,.btn{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,#ff7a18,#ffb347);color:white;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:var(--panel2);border:1px solid var(--line)}button.danger{background:#9f2345}
+main{max-width:1120px;margin:auto;padding:28px 20px 70px}
+.hero{padding:45px 28px;border:1px solid #754018;border-radius:24px;background:linear-gradient(115deg,#3a1b08,#171717 65%,#292014);overflow:hidden}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:.78rem}.hero h1{font-size:clamp(2.2rem,7vw,4.5rem);line-height:1.02;margin:12px 0}.hero p{color:#d2d8e9;max-width:590px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:34px 0 16px}.section-head h2{margin:0;font-size:1.6rem}.muted{color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{background:var(--panel);border:1px solid var(--line);color:var(--text)}.filter.active{background:#60300c;border-color:#ff8b2b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.product{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.product img{width:100%;height:190px;object-fit:cover;background:#20263a}.product-body{padding:15px;display:flex;flex-direction:column;flex:1}.tag{font-size:.75rem;color:var(--cyan);font-weight:800;text-transform:uppercase}.product h3{margin:5px 0;font-size:1.12rem}.desc{color:var(--muted);font-size:.92rem;white-space:pre-wrap;flex:1}.price{font-size:1.25rem;font-weight:900;margin:13px 0}.buy{width:100%;text-align:center}
+.empty{padding:30px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:25px 20px;text-align:center;color:var(--muted)}
+dialog{width:min(460px,calc(100% - 28px));border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);padding:22px}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}label{display:block;font-size:.9rem;margin:12px 0 5px;color:#d9def0}
+input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0c1020;color:var(--text);font:inherit}textarea{min-height:90px;resize:vertical}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.adminbar{display:flex;gap:8px;flex-wrap:wrap}
+.admin-tools{display:flex;gap:7px;margin-top:10px}.admin-tools button{padding:8px 10px;font-size:.82rem}
+#status{margin:12px 0;color:var(--cyan);font-size:.9rem;min-height:1.3em}
+.hidden{display:none!important}
+@media(max-width:560px){.nav{padding:12px 15px}.brand{font-size:1.12rem}main{padding:20px 14px 55px}.hero{padding:32px 20px}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">SHAGY <span>STORE</span></div><div class="adminbar"><button class="secondary" id="loginBtn">Admin Login</button><button class="hidden" id="logoutBtn">Logout</button></div></div></header>
+<main>
+<section class="hero">
+ <div class="eyebrow">GAMING • DIGITAL • OPTIMIZATION</div>
+ <h1>Level up with<br><span style="color:#ffad42">SHAGY STORE</span></h1>
+ <p>Android Optimize, iOS Optimize සහ Free Fire account listings එකම තැනකින් බලන්න. කැමති item එක WhatsApp හරහා order කරන්න.</p>
+ <div class="hero-actions"><a class="btn" href="#products">SHOP NOW</a><a class="btn" style="background:#61300d" href="https://wa.me/94704102942" target="_blank" rel="noopener">WhatsApp Us</a></div>
+</section>
+<div class="section-head"><div><div class="eyebrow">OUR COLLECTION</div><h2 id="products">LATEST PRODUCTS</h2></div><span class="muted" id="count">Loading...</span></div>
+<div class="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Android Optimize">Android Optimize</button><button class="filter" data-filter="iOS Optimize">iOS Optimize</button><button class="filter" data-filter="FF Account">FF Accounts</button></div>
+<div id="productGrid" class="grid"><div class="empty">Loading products...</div></div>
+<section id="adminPanel" class="hidden" style="margin-top:38px">
+ <div class="section-head"><div><div class="eyebrow">PRIVATE AREA</div><h2>Admin Dashboard</h2></div><button id="addBtn">+ Add Product</button></div>
+ <p class="muted">Photo, title, category, description සහ price ඇතුළත් කර post එක publish කරන්න.</p>
+ <div id="status"></div>
+</section>
+</main>
+<footer>© <span id="year"></span> SHAGY STORE · Orders via WhatsApp +94 70 410 2942</footer>
+
+<dialog id="loginDialog">
+ <h2>Admin Login</h2><p class="muted">Admin email සහ password භාවිතා කරන්න.</p>
+ <form id="loginForm"><label>Email</label><input id="email" type="email" required autocomplete="username"><label>Password</label><input id="password" type="password" required autocomplete="current-password"><div class="form-actions"><button type="submit">Login</button><button type="button" class="secondary" id="resetPasswordBtn">Forgot password?</button><button type="button" class="secondary closeDialog">Cancel</button></div></form>
+ <div id="loginError" class="muted"></div>
+</dialog>
+<dialog id="postDialog">
+ <h2 id="formTitle">Add Product</h2>
+ <form id="postForm">
+  <label>Product name</label><input id="title" required maxlength="90" placeholder="e.g. Android Optimize Package">
+  <label>Category</label><select id="category"><option>Android Optimize</option><option>iOS Optimize</option><option>FF Account</option></select>
+  <label>Description</label><textarea id="description" required maxlength="1000" placeholder="Details about this product..."></textarea>
+  <label>Price (LKR)</label><input id="price" type="number" min="0" step="1" required placeholder="1500">
+  <label>Product image URL (optional)</label><input id="imageUrl" type="url" placeholder="https://example.com/photo.jpg">
+  <div class="form-actions"><button type="submit">Publish Product</button><button type="button" class="secondary closeDialog">Cancel</button></div>
+ </form><div id="postError" class="muted"></div>
+</dialog>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+// 1) Firebase Console > Project settings > Your apps > Web app: paste your config below.
+const firebaseConfig = {
+  apiKey: "AIzaSyB6g7LWeR6A4DBuK0m6xea3ADpV-6qha5A",
+  authDomain: "shagy-store.firebaseapp.com",
+  projectId: "shagy-store",
+  storageBucket: "shagy-store.firebasestorage.app",
+  messagingSenderId: "778019315541",
+  appId: "1:778019315541:web:adef2fd6aef16ca9e099dc"
+};
+const configured = !Object.values(firebaseConfig).some(v => String(v).includes("PASTE_"));
+const grid=document.getElementById('productGrid'), count=document.getElementById('count');
+const loginDialog=document.getElementById('loginDialog'), postDialog=document.getElementById('postDialog');
+let app,auth,db,isAdmin=false,products=[],activeFilter='All',editingId=null;
+document.getElementById('year').textContent=new Date().getFullYear();
+function setupMessage(msg){grid.innerHTML=`<div class="empty" style="grid-column:1/-1">${msg}</div>`;count.textContent='Setup needed'}
+function money(v){return 'LKR '+Number(v||0).toLocaleString('en-LK')}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const shown=products.filter(p=>activeFilter==='All'||p.category===activeFilter);
+ count.textContent=`${shown.length} product${shown.length===1?'':'s'}`;
+ if(!shown.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">No products yet. Please check again soon.</div>';return}
+ grid.innerHTML=shown.map(p=>`<article class="product">
+  <img src="${safe(p.imageUrl||'https://placehold.co/700x500/171b2c/ffffff?text=SHAGY+STORE')}" alt="${safe(p.title)}" loading="lazy">
+  <div class="product-body"><div class="tag">${safe(p.category)}</div><h3>${safe(p.title)}</h3><div class="desc">${safe(p.description)}</div><div class="price">${money(p.price)}</div>
+  <a class="btn buy" target="_blank" rel="noopener" href="https://wa.me/94704102942?text=${encodeURIComponent('Hello SHAGY STORE! I want to order:\\n'+p.title+'\\nCategory: '+p.category+'\\nPrice: '+money(p.price)+'\\nDescription: '+p.description)}">BUY NOW</a>
+  ${isAdmin?`<div class="admin-tools"><button class="secondary" data-edit="${p.id}">Edit</button><button class="danger" data-delete="${p.id}">Delete</button></div>`:''}
+  </div></article>`).join('');
+}
+async function loadProducts(){
+ if(!configured){setupMessage('Website එක publish කිරීමට පෙර Firebase setup එක අවශ්‍යයි. පියවර README file එකේ ඇත.');return}
+ try{const snap=await getDocs(query(collection(db,'products'),orderBy('createdAt','desc')));products=snap.docs.map(d=>({id:d.id,...d.data()}));render()}
+ catch(e){setupMessage('Products load වුණේ නැහැ. Firebase Firestore Rules සහ setup එක පරීක්ෂා කරන්න.');console.error(e)}
+}
+if(configured){
+ try{
+ app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
+ onAuthStateChanged(auth,async user=>{
+  isAdmin=false;
+  if(user){try{const {getDoc}=await import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js');const a=await getDoc(doc(db,'admins',user.uid));isAdmin=a.exists()&&a.data().active===true}catch(e){console.error(e)}}
+  document.getElementById('loginBtn').classList.toggle('hidden',isAdmin);
+  document.getElementById('logoutBtn').classList.toggle('hidden',!isAdmin);
+  document.getElementById('adminPanel').classList.toggle('hidden',!isAdmin);
+  render();
+ });
+ loadProducts();
+ }catch(e){setupMessage('Firebase configuration එකේ දෝෂයක් ඇත. README බලන්න.');console.error(e)}
+}else{setupMessage('Firebase setup එකෙන් පසු products මෙතැන පෙන්වයි. README file එකේ පියවර අනුගමනය කරන්න.')}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()}));
+document.getElementById('loginBtn').onclick=()=>loginDialog.showModal();
+document.querySelectorAll('.closeDialog').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.getElementById('loginForm').onsubmit=async e=>{e.preventDefault();const out=document.getElementById('loginError');out.textContent='';try{await signInWithEmailAndPassword(auth,document.getElementById('email').value.trim(),document.getElementById('password').value);loginDialog.close();e.target.reset()}catch(err){console.error('Firebase login error:',err);out.textContent='Login error: '+(err.code||err.message||'Unknown error')+' — Email සහ password පරීක්ෂා කරන්න.'}};
+document.getElementById('resetPasswordBtn').onclick=async()=>{const out=document.getElementById('loginError');const email=document.getElementById('email').value.trim();if(!email){out.textContent='මුලින් Email ලිපිනය ඇතුළත් කරන්න.';return}out.textContent='Reset email යවමින්...';try{await sendPasswordResetEmail(auth,email);out.textContent='Password reset link එක යැව්වා. Gmail Inbox / Spam / All Mail බලන්න.'}catch(err){console.error('Firebase reset error:',err);out.textContent='Reset error: '+(err.code||err.message||'Unknown error')}};
+
+document.getElementById('logoutBtn').onclick=()=>signOut(auth);
+function openNew(){editingId=null;document.getElementById('formTitle').textContent='Add Product';document.getElementById('postForm').reset();document.getElementById('postError').textContent='';postDialog.showModal()}
+document.getElementById('addBtn').onclick=openNew;
+grid.addEventListener('click',async e=>{
+ const edit=e.target.closest('[data-edit]')?.dataset.edit, del=e.target.closest('[data-delete]')?.dataset.delete;
+ if(edit){const p=products.find(x=>x.id===edit);if(!p)return;editingId=p.id;document.getElementById('formTitle').textContent='Edit Post';document.getElementById('title').value=p.title;document.getElementById('category').value=p.category;document.getElementById('description').value=p.description;document.getElementById('price').value=p.price;document.getElementById('imageUrl').value=p.imageUrl||'';document.getElementById('postError').textContent='';postDialog.showModal()}
+ if(del&&confirm('මේ post එක delete කරන්නද?')){try{await deleteDoc(doc(db,'products',del));await loadProducts()}catch(err){alert('Delete failed. Firebase rules පරීක්ෂා කරන්න.')}}
+});
+document.getElementById('postForm').onsubmit=async e=>{
+ e.preventDefault();const err=document.getElementById('postError');err.textContent='Publishing...';
+ try{
+  const title=document.getElementById('title').value.trim(),category=document.getElementById('category').value,description=document.getElementById('description').value.trim(),price=Number(document.getElementById('price').value),imageUrl=document.getElementById('imageUrl').value.trim();
+  if(imageUrl && !/^https:\/\//i.test(imageUrl))throw new Error('Image URL එක https:// වලින් ආරම්භ විය යුතුයි.');
+  const data={title,category,description,price,imageUrl,updatedAt:serverTimestamp()};
+  if(editingId)await updateDoc(doc(db,'products',editingId),data);else await addDoc(collection(db,'products'),{...data,createdAt:serverTimestamp()});
+  postDialog.close();e.target.reset();await loadProducts();document.getElementById('status').textContent='Product published successfully!';
+ }catch(ex){err.textContent=ex.message||'Publish failed. Firebase rules/configuration පරීක්ෂා කරන්න.'}
+};
+</script>
+</body></html>
