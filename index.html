@@ -125,7 +125,7 @@ if(configured){
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()}));
 document.getElementById('loginBtn').onclick=()=>loginDialog.showModal();
 document.querySelectorAll('.closeDialog').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-document.getElementById('loginForm').onsubmit=async e=>{e.preventDefault();document.getElementById('loginError').textContent='';try{await signInWithEmailAndPassword(auth,document.getElementById('email').value,document.getElementById('password').value);loginDialog.close();e.target.reset()}catch(err){document.getElementById('loginError').textContent='Login failed. Email/password පරීක්ෂා කරන්න.'}};
+document.getElementById('loginForm').onsubmit=async e=>{e.preventDefault();document.getElementById('loginError').textContent='';try{await signInWithEmailAndPassword(auth,document.getElementById('email').value,document.getElementById('password').value);loginDialog.close();e.target.reset()}catch(err){document.getElementById('loginError').textContent='Login error: '+(err.code||err.message)'}};
 document.getElementById('logoutBtn').onclick=()=>signOut(auth);
 function openNew(){editingId=null;document.getElementById('formTitle').textContent='Add Product';document.getElementById('postForm').reset();document.getElementById('postError').textContent='';postDialog.showModal()}
 document.getElementById('addBtn').onclick=openNew;
